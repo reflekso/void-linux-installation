@@ -8,10 +8,10 @@
 
 ## Навигация
 
-- [Установка Void Linux (Hyprland)](void-install.md) - установка Void Linux с Hyprland до первого запуска с графическим окружением. 
-- [Установка различных пакетов](applications-install.md) - подборки полезных пакетов и команды для их установки.
-- [Мои dotfiles](dotfiles.md) - конфигурационные файлы для настройки системы.
-- [Гайд по установке dotfiles](dotfiles-install.md) - инструкции по применению dotfiles на своей системе. 
+- [Установка Void Linux (Hyprland)](/guides/void-install.md) - установка Void Linux с Hyprland до первого запуска с графическим окружением. 
+- [Установка различных пакетов](/guides/applications-install.md) - подборки полезных пакетов и команды для их установки.
+- [Мои dotfiles](/guides/dotfiles.md) - конфигурационные файлы для настройки системы.
+- [Гайд по установке dotfiles](/guides/dotfiles-install.md) - инструкции по применению dotfiles на своей системе. 
 
 ## Благодарности
 
