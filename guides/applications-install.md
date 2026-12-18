@@ -88,18 +88,18 @@ exec-once = awww-daemon
 exec-once = awww img /путь/к/обоям.png
 ```
 
-## 5. Файловый менеджер Thunar
+## 5. Файловый менеджер Dolphin
 
-Установите `Thunar`:
+Установите `dolphin`:
 
 ```sh
-sudo xbps-install -S Thunar
+sudo xbps-install -S dolphin
 ```
 
 Добавьте бинд в `~/.config/hypr/hyprland.conf`:
 
 ```conf
-$filemanager = Thunar
+$filemanager = dolphin
 
 bind = SUPER, E, exec, $filemanager
 ```
