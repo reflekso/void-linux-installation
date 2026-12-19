@@ -1,0 +1,89 @@
+@define-color bg #1e1e2e;
+@define-color bgalt #313244;
+@define-color bgdark #181825;
+@define-color fg #cdd6f4;
+@define-color fgalt #bac2de;
+@define-color white #ffffff;
+@define-color black #11111b;
+@define-color red #f38ba8;
+@define-color darkred #e64553;
+@define-color pink #f5c2e7;
+@define-color green #a6e3a1;
+@define-color darkgreen #40a02b;
+@define-color yellow #f9e2af;
+@define-color darkyellow #df8e1d;
+@define-color blue #89b4fa;
+@define-color darkblue #1e66f5;
+@define-color cyan #94e2d5;
+@define-color teal #5dd7c1;
+@define-color purple #cba6f7;
+@define-color magenta #f5c2e7;
+@define-color gray #6c7086;
+@define-color lightgray #a6adc8;
+@define-color orange #fab387;
+@define-color brown #b7875f;
+
+* {
+    border: none;
+    font-family: "JetBrainsMono Nerd Font Propo", "JetBrainsMono Nerd Font Mono";
+    font-size: 15px;
+    min-height: 0;
+    padding: 0;
+}
+
+window#waybar {
+    background: transparent;
+}
+
+tooltip {
+    background: rgba(43,48,59,0.5);
+    border: 1px solid rgba(100,114,125,0.5);
+}
+tooltip label {
+    color: @white;
+}
+
+#workspaces {
+    transition: all 1050ms ease-in-out;
+    background: @bg;
+    padding: 6 10px;
+    border-radius: 13px;
+    border: 1px solid @bgalt;
+}
+
+#workspaces button {
+    transition: all 200ms ease-in-out;
+    padding: 0 5px;
+    margin: 0 2px;
+    color: transparent;
+    background: @bgalt;
+    border: 1px solid @bgalt;
+    border-radius: 8px;
+}
+
+#workspaces button.active{
+    min-width: 50px;
+    color: @bg;
+    background-color: @fg;
+    border-radius: 100px;
+}
+
+#clock {
+    font-weight: 700;
+}
+
+#custom-theme,
+#custom-power,
+#custom-notification,
+#network,
+#pulseaudio,
+#battery,
+#clock {
+    color: @fg;
+    background-color: @bg;
+    padding: 0 5px;
+    margin: 0 5px;
+    border-radius: 15px;
+    border: 1px solid @bgalt;
+}
+
