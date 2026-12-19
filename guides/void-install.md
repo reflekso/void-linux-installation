@@ -65,7 +65,7 @@ xbps-install -S nano
 Чтобы редактор по умолчанию использовал отступ в 4 пробела, добавьте в `~/.nanorc`:
 
 ```ini
-set tabsize4
+set tabsize 4
 set tabstospaces
 ```
 
