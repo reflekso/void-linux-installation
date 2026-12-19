@@ -42,7 +42,7 @@ usermod -aG wheel,floppy,audio,video,cdrom,optical,network,kvm,input,users,xbuil
 
 После перезагрузки войдите под `root` — так будет удобнее на первом этапе. Интернет может потребоваться подключить заново, как описано в разделе 2.1.
 
-Обновите пакеты:
+Обновите пакеты (возможно сначала потребуется обновить сам `xbps`, тогда вводим команду `xbps-install -u xbps`):
 
 ```sh
 xbps-install -Su
@@ -98,15 +98,21 @@ xbps-install -Su
 Установите Hyprland и сопутствующие компоненты. В конце списка указан `alacritty` — при желании его можно заменить на другой терминал:
 
 ```sh
-xbps-install -S hyprland hyprland-protocols hyprlang hyprcursor hyprutils aquamarine xdg-desktop-portal-hyprland xorg-server-xwayland wayland wayland-protocols dbus seatd polkit mesa-dri noto-fonts-ttf alacritty
+xbps-install -S hyprland hyprland-protocols hyprlang hyprcursor hyprutils aquamarine xdg-desktop-portal-hyprland xorg-server-xwayland xorg-minimal wayland wayland-protocols dbus seatd polkit mesa meson mesa-dri noto-fonts-ttf alacritty pipewire elogind
+```
+
+Если у вас видеокарта NVIDIA, лучше дополнительно установить пакеты `nvidia` и `nvidia-libs-32bit`:
+
+```sh
+xbps-install -S nvidia nvidia-libs-32bit
 ```
 
 ### 4.3. Сервис `seatd`
 
-`elogind` будет установлен как зависимость, а вот `seatd` нужно принудительно установить — он уже включён в команду из раздела 4.2. После этого не забудьте добавить пользователя в группу, а также создать ссылку на автозапуск сервиса:
+Добавляем пользователя в группу, а также создаем ссылку на автозапуск сервиса:
 
 ```sh
-usermod -aG_seatd $USER
+usermod -aG_seatd <имя_пользователя>
 ln -s /etc/sv/seatd /var/service/
 ```
 
@@ -151,14 +157,14 @@ fi
 Создайте каталог для конфигурации PipeWire:
 
 ```sh
-mkdir -p /etc/pipewire/pipewire.conf.d
+sudo mkdir -p /etc/pipewire/pipewire.conf.d
 ```
 
 Добавьте в него символические ссылки на примеры конфигураций:
 
 ```sh
-ln -s /usr/share/examples/wireplumber/10-wireplumber.conf /etc/pipewire/pipewire.conf.d
-ln -s /usr/share/examples/pipewire/20-pipewire-pulse.conf /etc/pipewire/pipewire.conf.d
+sudo ln -s /usr/share/examples/wireplumber/10-wireplumber.conf /etc/pipewire/pipewire.conf.d
+sudo ln -s /usr/share/examples/pipewire/20-pipewire-pulse.conf /etc/pipewire/pipewire.conf.d
 ```
 
 Создайте отдельный скрипт запуска — например, в каталоге конфигурации Hyprland:
@@ -186,18 +192,18 @@ check_and_start "pipewire" "/usr/bin/pipewire"
 Добавьте скрипт в автозапуск Hyprland. Откройте конфигурацию:
 
 ```sh
-nano `/.config/hypr/hyprland.conf
+nano ~/.config/hypr/hyprland.conf
 ```
 
 И добавьте строку:
 
-```conf
+```confУстанавливаем минимальный вариант xorg-minimal, который дополняем mesa, mesa-dri, meson, polkit
 exec-once = ~/.config/hypr/scripts/pipewire.sh
 ```
 
 ### 4.6. Автозапуск графической сессии и бинд терминала
 
-Для удобства можно настроить автоматический запуск сессии Hyprland сразу после авторизации. Добавьте в `~/bash_profile`:
+Для удобства можно настроить автоматический запуск сессии Hyprland сразу после авторизации. Добавьте в `~/.bash_profile`:
 
 ```bash
 if shopt -q login_shell; then
@@ -220,7 +226,7 @@ bind = SUPER, Return, exec, $terminal
 Перезагрузитесь и войдите под обычным пользователем:
 
 ```sh
-reboot
+sudo reboot
 ```
 
 На этом подготовка закончена: следующий шаг в исходном гайде — первый запуск Hyprland и установка различных пакетов, но он сюда уже не входит.
