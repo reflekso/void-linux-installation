@@ -30,6 +30,12 @@ ping google.com
 
 Запустите `void-installer` и выполните базовую настройку: время, пользователь и остальные параметры установки.
 
+При создании пользователя добавьте его в группы `wheel floppy audio video cdrom optical network kvm input users xbuilder`. Это можно сделать как в самом установщике, так и позже, например командой:
+
+```sh
+usermod -aG wheel,floppy,audio,video,cdrom,optical,network,kvm,input,users,xbuilder <username>
+```
+
 После завершения установщик обновит пакеты, установит систему и предложит перезагрузить компьютер.
 
 ## 3. Первый вход в установленную систему
