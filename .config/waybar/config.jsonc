@@ -1,8 +1,9 @@
 
 {
     "layer": "top",
-    "margin-top": 2,
-    "width": 1250,
+    "margin-top": 3,
+    "margin-left": 10,
+    "margin-right": 10,
     "modules-left": ["clock", "network"],
     "modules-center": ["hyprland/workspaces"],
     "modules-right": ["pulseaudio","battery","custom/notification", "custom/power"],

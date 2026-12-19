@@ -16,10 +16,10 @@
 Установите программы, которые используются в конфигах:
 
 ```sh
-sudo xbps-install -S hyprland Waybar rofi SwayNotificationCenter dmenu networkmanager-dmenu alacritty firefox wlogout dolphin swww awww grim slurp wl-clipboard brightnessctl adwaita-icon-theme
+sudo xbps-install -S hyprland Waybar rofi SwayNotificationCenter dmenu networkmanager-dmenu alacritty firefox wlogout dolphin swww awww grim slurp wl-clipboard brightnessctl adwaita-icon-theme nerd-fonts nerd-fonts-otf
 ```
 
-- Для отображения иконок в Waybar, Rofi и Dolphin нужен шрифт **JetBrainsMono Nerd Font** — установите подходящий пакет шрифта из репозитория (можно найти через `xbps-query -Rs JetBrains`).
+- Для отображения иконок в Waybar, Rofi и Dolphin нужен шрифт **JetBrainsMono Nerd Font**.
 - Тема иконок `breeze` для Dolphin входит в его зависимости, отдельно устанавливать её не нужно.
 - `swaync` требует `SwayNotificationCenter`, `networkmanager-dmenu` требует `dmenu` и `rofi`.
 - `grim`, `slurp` и `wl-clipboard` нужны для бинда скриншотов (`Super + Print`).
