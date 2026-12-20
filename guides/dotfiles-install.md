@@ -16,7 +16,7 @@
 Установите программы, которые используются в конфигах:
 
 ```sh
-sudo xbps-install -S hyprland Waybar rofi SwayNotificationCenter dmenu networkmanager-dmenu alacritty firefox wlogout dolphin swww awww grim slurp wl-clipboard brightnessctl adwaita-icon-theme nerd-fonts nerd-fonts-otf nfetch
+sudo xbps-install -S hyprland Waybar rofi SwayNotificationCenter dmenu networkmanager-dmenu alacritty firefox wlogout dolphin swww awww grim slurp wl-clipboard brightnessctl adwaita-icon-theme nerd-fonts nerd-fonts-otf pfetch
 ```
 
 - Для отображения иконок в Waybar, Rofi и Dolphin нужен шрифт **JetBrainsMono Nerd Font**.
