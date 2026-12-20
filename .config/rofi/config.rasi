@@ -1,7 +1,7 @@
 /* rofi / networkmanager-dmenu — в стиле waybar (Catppuccin Mocha) */
 
 configuration {
-    font: "JetBrainsMono Nerd Font Mono 13";
+    font: "JetBrains Mono, Symbols Nerd Font 13";
     show-icons: true;
     icon-theme: "Adwaita";
     display-mode: "drun";
@@ -63,7 +63,7 @@ inputbar {
 
 prompt {
     text-color: @blue;
-    font:       "JetBrainsMono Nerd Font Mono 13";
+    font:       "JetBrains Mono, Symbols Nerd Font 13";
 }
 
 textbox-prompt-colon {
@@ -72,7 +72,7 @@ textbox-prompt-colon {
 
 entry {
     text-color: @fg;
-    font:       "JetBrainsMono Nerd Font Mono 13";
+    font:       "JetBrains Mono, Symbols Nerd Font 13";
 }
 
 message {

@@ -16,10 +16,10 @@
 Установите программы, которые используются в конфигах:
 
 ```sh
-sudo xbps-install -S hyprland Waybar rofi SwayNotificationCenter dmenu networkmanager-dmenu alacritty firefox wlogout dolphin swww awww grim slurp wl-clipboard brightnessctl adwaita-icon-theme nerd-fonts nerd-fonts-otf pfetch
+sudo xbps-install -S hyprland Waybar rofi SwayNotificationCenter dmenu networkmanager-dmenu alacritty firefox wlogout dolphin swww awww grim slurp wl-clipboard brightnessctl adwaita-icon-theme font-jetbrains-mono nerd-fonts-symbols-ttf noto-fonts-ttf noto-fonts-emoji pfetch
 ```
 
-- Для отображения иконок в Waybar, Rofi и Dolphin нужен шрифт **JetBrainsMono Nerd Font**.
+- Для иконок в Waybar, Rofi, SwayNC, wlogout и Alacritty нужны два небольших шрифта: **JetBrains Mono** (обычный моноширинный, `font-jetbrains-mono`) и **Symbols Nerd Font** (только иконки, `nerd-fonts-symbols-ttf`). В конфигах указаны оба семейства, поэтому приложения сами подставляют иконки из `Symbols Nerd Font`. Полный пакет `nerd-fonts` (все семейства Nerd Font, ~8.6 ГБ) не нужен. `noto-fonts-ttf` — системный шрифт интерфейса Noto Sans/Serif, `noto-fonts-emoji` — цветные эмодзи.
 - Тема иконок `breeze` для Dolphin входит в его зависимости, отдельно устанавливать её не нужно.
 - `swaync` требует `SwayNotificationCenter`, `networkmanager-dmenu` требует `dmenu` и `rofi`.
 - `grim`, `slurp` и `wl-clipboard` нужны для бинда скриншотов (`Super + Print`).
@@ -74,8 +74,9 @@ sed -i "s/wlp2s0/ВАШ_ИНТЕРФЕЙС/" ~/.config/waybar/config.jsonc
 Для Dolphin в репозитории лежат:
 
 - `.config/dolphinrc` — настройки файлового менеджера (цветовая схема, меню, вид);
-- `.config/kdeglobals` — цвета KDE, шрифт `JetBrainsMono Nerd Font Mono 10`, иконки `breeze`, стиль `Fusion`;
-- `.config/gtk-3.0/gtk.css` и `.config/gtk-3.0/settings.ini` — тёмная палитра для GTK/Qt-диалогов (в `hyprland.conf` включён `QT_QPA_PLATFORMTHEME=gtk3`);
+- `.config/kdeglobals` — цвета KDE, шрифт интерфейса `Noto Sans 10`, моноширинный `JetBrains Mono`, иконки `breeze`, стиль `Fusion`;
+- `.config/gtk-3.0/gtk.css` и `.config/gtk-3.0/settings.ini` — тёмная палитра для GTK/Qt-диалогов и шрифт интерфейса `Noto Sans 10` (в `hyprland.conf` включён `QT_QPA_PLATFORMTHEME=gtk3`);
+- `.config/gtk-4.0/settings.ini` — шрифт `Noto Sans 10` и тёмная тема для GTK4-приложений;
 - `.local/share/color-schemes/CatppuccinMocha.colors` — цветовая схема Catppuccin Mocha.
 
 Все они копируются командами из раздела 2. После копирования, если Dolphin был открыт, закройте и запустите его заново (`Super + E`).
